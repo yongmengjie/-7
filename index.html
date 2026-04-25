@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>康健鑫享（惠金版）- 4月30日下架</title>
+<style>
+:root {
+  --red: #e63946;
+  --red-light: #fff0f1;
+  --orange: #f4a261;
+  --orange-light: #fff8f0;
+  --green: #2a9d8f;
+  --green-light: #f0faf8;
+  --blue: #457b9d;
+  --blue-light: #eef4f8;
+  --yellow: #f9c74f;
+  --yellow-light: #fffbec;
+
+  --text: #1d1d1d;
+  --text-sub: #666;
+  --border: #eee;
+  --bg: #f8f9fa;
+  --white: #ffffff;
+  --radius: 16px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ====== 顶部横幅 ====== */
+.top-bar {
+  background: var(--red);
+  color: white;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  position: sticky; top: 0; z-index: 100;
+}
+.top-bar .flash { animation: flash 1s step-end infinite; }
+@keyframes flash { 50% { opacity: 0; } }
+
+/* ====== 英雄区 ====== */
+.hero {
+  background: linear-gradient(150deg, #fff5f5 0%, #fff9f0 50%, #f0faf8 100%);
+  padding: 40px 20px 36px;
+  text-align: center;
+  border-bottom: 1px solid #f0e0e0;
+}
+.hero-tag {
+  display: inline-block;
+  background: var(--red-light);
+  color: var(--red);
+  border: 1px solid rgba(230,57,70,0.2);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.3;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.hero h1 em { color: var(--red); font-style: normal; }
+.hero-sub {
+  font-size: 13px;
+  color: var(--text-sub);
+  margin-bottom: 24px;
+}
+/* 倒计时 */
+.countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1.5px solid rgba(230,57,70,0.25);
+  border-radius: 14px;
+  padding: 12px 20px;
+  box-shadow: 0 4px 16px rgba(230,57,70,0.08);
+  margin-bottom: 24px;
+}
+.cd-label { font-size: 12px; color: var(--text-sub); }
+.cd-nums { display: flex; align-items: center; gap: 6px; }
+.cd-unit { text-align: center; }
+.cd-num {
+  display: block;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1;
+  min-width: 38px;
+}
+.cd-text { display: block; font-size: 10px; color: var(--text-sub); }
+.cd-colon { font-size: 22px; font-weight: 900; color: var(--red); margin-bottom: 10px; animation: flash 1s step-end infinite; }
+/* 核心标签行 */
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.pill {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--text-sub);
+  display: flex; align-items: center; gap: 4px;
+}
+.pill.red { border-color: rgba(230,57,70,0.3); color: var(--red); background: var(--red-light); }
+.pill.green { border-color: rgba(42,157,143,0.3); color: var(--green); background: var(--green-light); }
+.pill.orange { border-color: rgba(244,162,97,0.3); color: #c77a20; background: var(--orange-light); }
+
+/* ====== 通用 section ====== */
+.section { padding: 32px 16px; }
+.section + .section { border-top: 8px solid var(--bg); }
+.section-bg { background: white; }
+.sec-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-title .num {
+  background: var(--red);
+  color: white;
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  font-size: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 700; flex-shrink: 0;
+}
+.sec-desc { font-size: 13px; color: var(--text-sub); margin-bottom: 20px; }
+
+/* ====== Part1 医疗开销 ====== */
+.cost-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cost-row {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: box-shadow 0.2s;
+}
+.cost-row:active { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.cost-row .age-badge {
+  flex-shrink: 0;
+  width: 52px;
+  text-align: center;
+}
+.cost-row .age-badge .age-icon { font-size: 22px; display: block; margin-bottom: 2px; }
+.cost-row .age-badge .age-text { font-size: 10px; color: var(--text-sub); font-weight: 600; }
+.cost-row .content { flex: 1; }
+.cost-row .phase { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.cost-row .items { font-size: 12px; color: var(--text-sub); }
+.cost-row .items span { 
+  display: inline-block; 
+  background: var(--bg); 
+  border-radius: 4px; 
+  padding: 1px 6px; 
+  margin: 2px 2px 2px 0;
+}
+.cost-row .amount {
+  flex-shrink: 0;
+  text-align: right;
+}
+.cost-row .amount .num { font-size: 18px; font-weight: 800; }
+.cost-row .amount .unit { font-size: 11px; color: var(--text-sub); }
+
+.c0 .phase { color: var(--red); } .c0 .amount .num { color: var(--red); }
+.c1 .phase { color: var(--orange); } .c1 .amount .num { color: #c77a20; }
+.c2 .phase { color: var(--green); } .c2 .amount .num { color: var(--green); }
+.c3 .phase { color: var(--blue); } .c3 .amount .num { color: var(--blue); }
+
+.cost-total {
+  background: linear-gradient(135deg, #fff5f5, #fff9f0);
+  border: 1.5px solid rgba(230,57,70,0.2);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.cost-total .t-label { font-size: 14px; color: var(--text-sub); }
+.cost-total .t-amount { font-size: 26px; font-weight: 900; color: var(--red); }
+.cost-total .t-sub { font-size: 11px; color: var(--text-sub); }
+
+/* ====== Part2 报销范围 ====== */
+.coverage-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cov-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 12px;
+  border-top: 3px solid transparent;
+}
+.cov-card .c-icon { font-size: 22px; margin-bottom: 6px; display: block; }
+.cov-card .c-title { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.cov-card .c-list { font-size: 11px; color: var(--text-sub); list-style: none; line-height: 1.9; }
+.cov-card .c-list li::before { content: '· '; }
+
+.cov-red { border-top-color: var(--red); }
+.cov-blue { border-top-color: var(--blue); }
+.cov-yellow { border-top-color: var(--yellow); }
+.cov-green { border-top-color: var(--green); }
+.cov-orange { border-top-color: var(--orange); }
+
+.cov-special {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #fff9f0, #f0faf8);
+  border: 1.5px solid rgba(42,157,143,0.2);
+  border-top: 3px solid var(--green);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.cov-special .c-body { flex: 1; }
+.cov-special .c-tag {
+  display: inline-block;
+  background: var(--green-light);
+  color: var(--green);
+  border: 1px solid rgba(42,157,143,0.2);
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+/* 医院范围 */
+.hosp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.hosp-pill {
+  background: var(--bg);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+/* ====== Part3 利益演示 ====== */
+.benefit-wrap {
+  background: white;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.benefit-header {
+  background: linear-gradient(135deg, #fff9f0, #f0faf8);
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.bh-item { text-align: center; }
+.bh-val { font-size: 18px; font-weight: 800; display: block; }
+.bh-label { font-size: 10px; color: var(--text-sub); }
+.bh-item:nth-child(1) .bh-val { color: var(--blue); }
+.bh-item:nth-child(2) .bh-val { color: var(--green); }
+.bh-item:nth-child(3) .bh-val { color: var(--red); }
+
+/* 利益表格 - 精简 */
+.benefit-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.benefit-table thead tr { background: #fafafa; }
+.benefit-table th {
+  padding: 10px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-sub);
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.benefit-table td {
+  padding: 10px 8px;
+  text-align: center;
+  border-bottom: 1px solid #f5f5f5;
+  color: var(--text-sub);
+  font-size: 12px;
+}
+.benefit-table .year-col { color: var(--text); font-weight: 600; font-size: 13px; }
+.benefit-table .green { color: var(--green); font-weight: 700; }
+.benefit-table .gold { color: #c77a20; font-weight: 700; }
+.benefit-table .highlight-row td {
+  background: linear-gradient(90deg, #fffbec, #f0faf8);
+  font-size: 13px;
+}
+.benefit-table .highlight-row .roi-col {
+  color: var(--red);
+  font-size: 16px;
+  font-weight: 900;
+}
+
+/* 收益亮点 */
+.roi-highlight {
+  background: linear-gradient(135deg, #fff9f0, #f0faf8);
+  border-radius: 0 0 var(--radius) var(--radius);
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+}
+.roi-highlight p { font-size: 13px; color: var(--text-sub); line-height: 1.8; }
+.roi-highlight strong { color: var(--red); }
+
+/* ====== Part4 节税 ====== */
+.tax-simple {
+  background: white;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.tax-top {
+  background: linear-gradient(135deg, #f0faf8, #eef4f8);
+  padding: 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.tax-top .tt-title { font-size: 13px; color: var(--text-sub); margin-bottom: 6px; }
+.tax-top .tt-formula {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.tax-top .tt-formula em { color: var(--red); font-style: normal; }
+
+.tax-rows { padding: 4px 0; }
+.tax-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f5f5f5;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.tax-row:last-child { border-bottom: none; }
+.tax-row:hover, .tax-row.active { background: #fffbec; }
+.tax-row.active { border-left: 3px solid var(--red); }
+.tax-row .tr-rate {
+  width: 40px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.tax-row .tr-income { flex: 1; font-size: 12px; color: var(--text-sub); }
+.tax-row .tr-saving {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--green);
+  flex-shrink: 0;
+}
+.tax-row .tr-actual { 
+  font-size: 11px; 
+  color: var(--text-sub);
+  flex-shrink: 0;
+  text-align: right;
+  width: 70px;
+}
+.tax-tip {
+  background: var(--yellow-light);
+  border-top: 1px solid rgba(249,199,79,0.3);
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.7;
+}
+.tax-tip strong { color: #b45309; }
+
+/* ====== CTA ====== */
+.cta-section {
+  background: linear-gradient(150deg, #fff5f5 0%, #fff9f0 100%);
+  padding: 32px 20px;
+  text-align: center;
+  border-top: 8px solid var(--bg);
+}
+.deadline-card {
+  background: white;
+  border: 2px solid rgba(230,57,70,0.25);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+  display: inline-block;
+  min-width: 260px;
+}
+.deadline-card .dc-warn { font-size: 12px; color: var(--red); font-weight: 600; margin-bottom: 6px; }
+.deadline-card .dc-date { font-size: 28px; font-weight: 900; color: var(--text); margin-bottom: 4px; }
+.deadline-card .dc-sub { font-size: 12px; color: var(--text-sub); }
+.reasons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+.reason {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.reason .r-icon { font-size: 20px; margin-bottom: 4px; }
+.reason .r-title { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+.reason .r-desc { font-size: 11px; color: var(--text-sub); line-height: 1.5; }
+
+.cta-btn {
+  display: block;
+  background: var(--red);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 16px 20px;
+  border-radius: 50px;
+  border: none;
+  font-family: inherit;
+  letter-spacing: 1px;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto 12px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(230,57,70,0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: pulse-btn 2s ease-in-out infinite;
+}
+@keyframes pulse-btn {
+  0%,100% { box-shadow: 0 6px 20px rgba(230,57,70,0.3); }
+  50% { box-shadow: 0 8px 28px rgba(230,57,70,0.5); }
+}
+.cta-btn:active { transform: scale(0.97); }
+.cta-note { font-size: 11px; color: var(--text-sub); }
+
+/* ====== footer ====== */
+footer {
+  background: #f5f5f5;
+  padding: 16px 20px;
+  font-size: 11px;
+  color: #999;
+  text-align: center;
+  line-height: 1.7;
+  border-top: 1px solid #eee;
+}
+
+/* ====== 悬浮按钮 ====== */
+.float-cta {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--red);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 50px;
+  box-shadow: 0 6px 20px rgba(230,57,70,0.35);
+  cursor: pointer;
+  white-space: nowrap;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: float-up 2s ease-in-out infinite;
+  border: none;
+  font-family: inherit;
+}
+@keyframes float-up {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-4px); }
+}
+.float-dot { width: 8px; height: 8px; background: var(--yellow); border-radius: 50%; animation: flash 1s step-end infinite; }
+
+/* ====== 入场动画 ====== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.in { opacity: 1; transform: translateY(0); }
+
+/* ====== 分割标题 ====== */
+.part-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.part-divider .line { flex: 1; height: 1px; background: var(--border); }
+.part-divider .tag {
+  background: var(--red);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 10px;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 375px) {
+  .coverage-grid { grid-template-columns: 1fr; }
+  .cov-special { grid-column: span 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部横幅 -->
+<div class="top-bar">
+  <span class="flash">🔥</span> 即将下架！<strong>4月30日</strong>永久停售 &nbsp;·&nbsp; 欲购从速 <span class="flash">⏰</span>
+</div>
+
+<!-- 英雄区 -->
+<div class="hero">
+  <div class="hero-tag">复星联合健康险</div>
+  <h1>康健鑫享<em>（惠金版）</em></h1>
+  <p class="hero-sub">医疗金·储蓄 双重保障 / 年缴2400元</p>
+
+  <div class="countdown">
+    <span class="cd-label">距下架还剩</span>
+    <div class="cd-nums">
+      <div class="cd-unit"><span class="cd-num" id="d">03</span><span class="cd-text">天</span></div>
+      <span class="cd-colon">:</span>
+      <div class="cd-unit"><span class="cd-num" id="h">09</span><span class="cd-text">时</span></div>
+      <span class="cd-colon">:</span>
+      <div class="cd-unit"><span class="cd-num" id="m">00</span><span class="cd-text">分</span></div>
+      <span class="cd-colon">:</span>
+      <div class="cd-unit"><span class="cd-num" id="s">00</span><span class="cd-text">秒</span></div>
+    </div>
+  </div>
+
+  <div class="hero-pills">
+    <div class="pill red">🔴 4月30日绝版下架</div>
+    <div class="pill green">✅ 既往症也能报</div>
+    <div class="pill orange">💰 现金价值持续增长</div>
+    <div class="pill">🏥 门诊住院全包</div>
+  </div>
+</div>
+
+<!-- Part 1：利益演示（原Part3）-->
+<div class="section section-bg">
+  <div class="part-divider fade-up">
+    <div class="line"></div>
+    <div class="tag">PART 1 · 利益演示</div>
+    <div class="line"></div>
+  </div>
+  <div class="sec-title fade-up">
+    交10年，保终身，还有收益
+  </div>
+  <p class="sec-desc fade-up">每年2400元，不只是保障，还有现金价值一直长</p>
+
+  <div class="benefit-wrap fade-up">
+    <div class="benefit-header">
+      <div class="bh-item">
+        <span class="bh-val">2,400元</span>
+        <span class="bh-label">年缴保费</span>
+      </div>
+      <div class="bh-item">
+        <span class="bh-val">815元/年</span>
+        <span class="bh-label">医疗金每年返还</span>
+      </div>
+      <div class="bh-item">
+        <span class="bh-val">5.64%</span>
+        <span class="bh-label">第10年收益率</span>
+      </div>
+    </div>
+
+    <table class="benefit-table">
+      <thead>
+        <tr>
+          <th>年度</th>
+          <th>累计保费</th>
+          <th>医疗保险金<br><span style="font-weight:400">(每年返)</span></th>
+          <th>现金价值<br><span style="font-weight:400">(退保拿)</span></th>
+          <th>收益率</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="year-col">第1年</td><td>2,400</td><td class="green">815元</td><td>—</td><td>—</td></tr>
+        <tr><td class="year-col">第3年</td><td>7,200</td><td class="green">815元</td><td>337元</td><td>—</td></tr>
+        <tr><td class="year-col">第5年</td><td>12,000</td><td class="green">815元</td><td>3,426元</td><td>—</td></tr>
+        <tr><td class="year-col">第8年</td><td>19,200</td><td class="green">815元</td><td>12,182元</td><td>—</td></tr>
+        <tr class="highlight-row">
+          <td class="year-col">第10年 🎯</td>
+          <td style="color:var(--text);font-weight:700">24,000</td>
+          <td class="green">815元</td>
+          <td class="gold">21,219元</td>
+          <td class="roi-col">5.64%</td>
+        </tr>
+        <tr class="highlight-row">
+          <td class="year-col">第11年</td>
+          <td style="color:var(--blue);font-weight:700">24,000元</td>
+          <td class="green">815元</td>
+          <td class="gold">21,348元</td>
+          <td class="roi-col">5.69%</td>
+        </tr>
+        <tr class="highlight-row">
+          <td class="year-col">第12年</td>
+          <td style="color:var(--blue);font-weight:700">24,000元</td>
+          <td class="green">815元</td>
+          <td class="gold">21,476元</td>
+          <td class="roi-col">5.72%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="roi-highlight">
+      <p>💡 通俗来说：交10年共<strong>24,000元</strong>，第10年就能退回<strong>21,219元</strong>，相当于只用了<strong>2,781元</strong>买了12年<strong>815元/年</strong>的医疗额度，收益率还有<strong>5.64%</strong>，远超银行存款利率。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Part 2：报销范围 -->
+<div class="section">
+  <div class="part-divider fade-up">
+    <div class="line"></div>
+    <div class="tag">PART 2 · 报销范围</div>
+    <div class="line"></div>
+  </div>
+  <div class="sec-title fade-up">
+    这些都能报，比你想象的多
+  </div>
+  <p class="sec-desc fade-up">不只是住院，门诊、视力、牙齿……统统能报</p>
+
+  <div class="coverage-grid">
+    <!-- 01 小孩 -->
+    <div class="cov-card cov-red fade-up">
+      <span class="c-icon">👶</span>
+      <div class="c-title">👦 小孩专属</div>
+      <ul class="c-list">
+        <li>儿保检查</li>
+        <li>自费疫苗</li>
+        <li>肺炎/支气管炎</li>
+        <li>发烧腹泻</li>
+        <li>扁桃体/包皮</li>
+      </ul>
+    </div>
+
+    <!-- 02 视力 -->
+    <div class="cov-card cov-blue fade-up">
+      <span class="c-icon">👁️</span>
+      <div class="c-title">👓 视力方面</div>
+      <ul class="c-list">
+        <li>OK镜</li>
+        <li>配眼镜（含镜框）</li>
+        <li>近视手术</li>
+        <li>视力矫正</li>
+        <li>屈光不正</li>
+      </ul>
+    </div>
+
+    <!-- 03 牙科 -->
+    <div class="cov-card cov-yellow fade-up">
+      <span class="c-icon">🦷</span>
+      <div class="c-title">🦷 牙科方面</div>
+      <ul class="c-list">
+        <li>洗牙/补牙</li>
+        <li>窝沟封闭</li>
+        <li>全口涂氟</li>
+        <li>种植牙</li>
+        <li>牙齿矫正</li>
+      </ul>
+    </div>
+
+    <!-- 04 其他 -->
+    <div class="cov-card cov-green fade-up">
+      <span class="c-icon">💊</span>
+      <div class="c-title">💊 其他方面</div>
+      <ul class="c-list">
+        <li>生长激素检测</li>
+        <li>精神心理治疗</li>
+        <li>互联网医院</li>
+        <li>处方/非处方药</li>
+        <li>中医（含中药）</li>
+      </ul>
+    </div>
+
+    <!-- 医院范围 - 横跨 -->
+    <div class="cov-special cov-card fade-up">
+      <span class="c-icon" style="flex-shrink:0;">🏥</span>
+      <div class="c-body">
+        <div class="c-tag">不限医院等级</div>
+        <div class="c-title" style="font-size:14px;">想去哪看，就去哪看</div>
+        <div class="hosp-pills">
+          <span class="hosp-pill">社区医院</span>
+          <span class="hosp-pill">二/三级医院</span>
+          <span class="hosp-pill">私立医院</span>
+          <span class="hosp-pill">昂贵医院</span>
+          <span class="hosp-pill">中医/口腔</span>
+          <span class="hosp-pill">互联网医院</span>
+          <span class="hosp-pill">康复机构</span>
+          <span class="hosp-pill">备案诊所</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Part 3：孩子的医疗账单（原Part1）-->
+<div class="section section-bg">
+  <div class="part-divider fade-up">
+    <div class="line"></div>
+    <div class="tag">PART 3 · 孩子的医疗账单</div>
+    <div class="line"></div>
+  </div>
+  <div class="sec-title fade-up">
+    养大一个孩子，医疗花多少？
+  </div>
+  <p class="sec-desc fade-up">从出生到18岁，这些钱早晚都要花</p>
+
+  <div class="cost-timeline">
+    <div class="cost-row c0 fade-up">
+      <div class="age-badge">
+        <span class="age-icon">🍼</span>
+        <span class="age-text">0-3岁</span>
+      </div>
+      <div class="content">
+        <div class="phase">婴幼儿期</div>
+        <div class="items">
+          <span>自费疫苗</span><span>反复发烧</span><span>肺炎住院</span><span>儿保检查</span>
+        </div>
+      </div>
+      <div class="amount">
+        <div class="num">5,000+</div>
+        <div class="unit">元/阶段</div>
+      </div>
+    </div>
+
+    <div class="cost-row c1 fade-up">
+      <div class="age-badge">
+        <span class="age-icon">🎒</span>
+        <span class="age-text">3-6岁</span>
+      </div>
+      <div class="content">
+        <div class="phase">幼儿园期</div>
+        <div class="items">
+          <span>龋齿填充</span><span>视力筛查</span><span>过敏检测</span><span>手足口</span>
+        </div>
+      </div>
+      <div class="amount">
+        <div class="num">3,000+</div>
+        <div class="unit">元/阶段</div>
+      </div>
+    </div>
+
+    <div class="cost-row c2 fade-up">
+      <div class="age-badge">
+        <span class="age-icon">📚</span>
+        <span class="age-text">6-12岁</span>
+      </div>
+      <div class="content">
+        <div class="phase">小学阶段</div>
+        <div class="items">
+          <span>OK镜</span><span>配眼镜</span><span>窝沟封闭</span><span>洗牙</span>
+        </div>
+      </div>
+      <div class="amount">
+        <div class="num">8,000+</div>
+        <div class="unit">元/阶段</div>
+      </div>
+    </div>
+
+    <div class="cost-row c3 fade-up">
+      <div class="age-badge">
+        <span class="age-icon">🏫</span>
+        <span class="age-text">12-18岁</span>
+      </div>
+      <div class="content">
+        <div class="phase">中学阶段</div>
+        <div class="items">
+          <span>牙齿矫正</span><span>近视手术</span><span>心理咨询</span><span>脊柱检查</span>
+        </div>
+      </div>
+      <div class="amount">
+        <div class="num">8,000+</div>
+        <div class="unit">元/阶段</div>
+      </div>
+    </div>
+
+    <div class="cost-total fade-up">
+      <div>
+        <div class="t-label">从出生到18岁，累计约</div>
+        <div class="t-sub">（社保报销有限，大部分需自费）</div>
+      </div>
+      <div class="t-amount">2~4万元</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="deadline-card fade-up">
+    <div class="dc-warn">⚠️ 停售倒计时</div>
+    <div class="dc-date">4月30日 永久下架</div>
+    <div class="dc-sub">现有客户权益不受影响 · 新客户错过无法补购</div>
+  </div>
+
+  <div class="reasons fade-up">
+    <div class="reason">
+      <div class="r-icon">🏥</div>
+      <div class="r-title">门诊住院都报</div>
+      <div class="r-desc">孩子发烧、看牙、配镜统统能报，不只是住院险</div>
+    </div>
+    <div class="reason">
+      <div class="r-icon">💰</div>
+      <div class="r-title">每天只需6.6元</div>
+      <div class="r-desc">年缴2400元，平摊下来比一杯奶茶还便宜</div>
+    </div>
+    <div class="reason">
+      <div class="r-icon">📈</div>
+      <div class="r-title">储蓄功能强大</div>
+      <div class="r-desc">第10年收益率5.64%，现金价值21,219元，不想要还能退保拿回</div>
+    </div>
+  </div>
+
+  <button class="cta-btn fade-up" onclick="alert('请联系您的保险经纪人，立即办理投保！')">
+    📞 联系我，4月30日前投保
+  </button>
+  <p class="cta-note">下架不等人，欲购从速！</p>
+</div>
+
+<footer>
+  本方案由保险经纪人提供，仅供参考，具体保障以合同条款为准。<br>
+  复星联合健康保险股份有限公司 · 康健鑫享（惠金版）
+</footer>
+
+<!-- 悬浮按钮 -->
+<button class="float-cta" onclick="alert('请联系您的保险经纪人！')">
+  <div class="float-dot"></div>
+  4月30日下架 · 立即咨询
+</button>
+
+<script>
+// 倒计时
+function tick() {
+  const end = new Date('2026-04-30T24:00:00');
+  const now = new Date();
+  let diff = Math.max(0, end - now);
+  const dd = Math.floor(diff/864e5); diff %= 864e5;
+  const hh = Math.floor(diff/36e5); diff %= 36e5;
+  const mm = Math.floor(diff/6e4); diff %= 6e4;
+  const ss = Math.floor(diff/1e3);
+  document.getElementById('d').textContent = String(dd).padStart(2,'0');
+  document.getElementById('h').textContent = String(hh).padStart(2,'0');
+  document.getElementById('m').textContent = String(mm).padStart(2,'0');
+  document.getElementById('s').textContent = String(ss).padStart(2,'0');
+}
+setInterval(tick, 1000); tick();
+
+// 滚动入场
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
